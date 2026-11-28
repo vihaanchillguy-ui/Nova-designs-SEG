@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d"><title>SEG × Nova | Collaboration</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="ambient"></div>
+<section id="auth" class="auth-wrap">
+  <div class="brand"><div class="brand-mark">S<span>×</span>N</div><div><b>STUDIO LINK</b><small>SEG × NOVA DESIGNS</small></div></div>
+  <div class="auth-card">
+    <p class="eyebrow">SHARED WORKSPACE</p><h1>Good work<br><span>happens together.</span></h1>
+    <p class="muted">A private space for both teams to plan, chat and share creative work.</p>
+    <div class="switcher"><button class="org-choice active" data-org="SEG">SEG</button><button class="org-choice" data-org="Nova Designs">Nova Designs</button></div>
+    <label>Email address<input id="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+    <label>Password<input id="password" type="password" placeholder="Your password" autocomplete="current-password"></label>
+    <button id="sign-in" class="primary full">Sign in <span>↗</span></button>
+    <button id="sign-up" class="subtle full">Create an account</button>
+    <p id="auth-note" class="note">Choose your team, then sign in.</p>
+  </div>
+  <p class="footnote">PRIVATE COLLABORATION · TWO TEAMS · ONE WORKSPACE</p>
+</section>
+<div id="app" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand side-brand"><div class="brand-mark">S<span>×</span>N</div><div><b>STUDIO LINK</b><small>COLLABORATION HUB</small></div></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <div class="workspace-pill"><span class="live-dot"></span><span id="workspace-name">SEG</span><button id="switch-org" title="Switch workspace">⇄</button></div>
+    <nav><button class="nav-item active" data-view="chat"><span>▤</span> Team chat</button><button class="nav-item" data-view="files"><span>▧</span> Shared files</button><button class="nav-item admin-only hidden" data-view="people"><span>♙</span> Team management</button></nav>
+    <div class="sidebar-bottom"><div class="user-mini"><div class="avatar" id="avatar">U</div><div><b id="side-username">User</b><small id="side-rank">Member</small></div><button id="settings-open" title="Settings">⚙</button></div><button id="sign-out" class="signout">↪ Sign out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow" id="view-kicker">TEAM SPACE</p><h2 id="view-title">Team chat</h2></div><div class="top-right"><span class="secure"><i></i> Private workspace</span><div class="avatar small" id="top-avatar">U</div></div></header>
+    <section id="chat-view" class="view">
+      <div class="chat-intro"><div><h3>Shared conversation</h3><p>SEG and Nova Designs, all in one place.</p></div><span class="online-tag">● LIVE CHAT</span></div>
+      <div id="messages" class="messages"><div class="empty-state"><div>✳</div><b>Your shared workspace starts here</b><p>Send a message or share the first design file.</p></div></div>
+      <div class="composer-wrap"><div id="attachment-preview" class="attachment-preview"></div><form id="composer" class="composer"><label class="attach-btn" title="Attach files">＋<input id="file-input" type="file" multiple hidden></label><textarea id="message-input" rows="1" placeholder="Write a message to both teams..." maxlength="5000"></textarea><button class="send-btn" type="submit">Send ↗</button></form><p class="composer-hint">Enter to send · Shift + Enter for a new line · Files up to 20 MB each</p></div>
+    </section>
+    <section id="files-view" class="view hidden"><div class="section-head"><div><h3>Shared files</h3><p>Images, briefs and project files shared by both teams.</p></div><label class="primary upload-top">＋ Upload files<input id="library-upload" type="file" multiple hidden></label></div><div id="file-grid" class="file-grid"><div class="empty-state"><div>▧</div><b>No files shared yet</b><p>Files attached in chat will appear here.</p></div></div></section>
+    <section id="people-view" class="view hidden"><div class="section-head"><div><h3>Team members</h3><p>Manage usernames and ranks for your organisation.</p></div></div><div id="people-list" class="people-list"></div></section>
+  </main>
+</div>
+<div id="settings-modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="settings-close">×</button><p class="eyebrow">PREFERENCES</p><h2>Settings</h2><label>Display username<input id="settings-username" maxlength="32"></label><label>Active workspace<select id="settings-org"><option>SEG</option><option>Nova Designs</option></select></label><p class="muted tiny">Switching workspace changes your view. Your account's organisation and admin permissions remain assigned by an operations administrator.</p><button id="save-settings" class="primary full">Save changes</button></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
